@@ -1,0 +1,83 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div>
+      <h1 class="page-title">
+        Dashboard
+        <span class="title-badge">@<%= user.username %></span>
+      </h1>
+      <p class="page-subtitle">
+        Your subscribed topics —
+        <% if (topicsWithMessages.length === 0) { %>
+          not subscribed to any topics yet
+        <% } else { %>
+          showing latest activity across <%= topicsWithMessages.length %> topic<%= topicsWithMessages.length !== 1 ? 's' : '' %>
+        <% } %>
+      </p>
+    </div>
+    <a href="/topics" class="btn btn-primary">
+      ⊞ Browse &amp; Manage Topics
+    </a>
+  </div>
+</div>
+
+<div class="page-content">
+
+  <% if (topicsWithMessages.length === 0) { %>
+  <div class="empty-state">
+    <div class="empty-icon">◫</div>
+    <h2 class="empty-title">No subscriptions yet</h2>
+    <p class="empty-text">Subscribe to topics to see their latest messages here.</p>
+    <a href="/topics" class="btn btn-primary">Browse &amp; Manage Topics →</a>
+  </div>
+
+  <% } else { %>
+  <div class="dashboard-grid">
+    <% topicsWithMessages.forEach(function(item) { %>
+    <div class="topic-card">
+      <div class="card-header">
+        <a href="/topics/<%= item.topic._id %>" class="card-title-link">
+          <h2 class="card-title"># <%= item.topic.title %></h2>
+        </a>
+        <div class="card-meta">
+          <span class="card-badge card-badge-sub">subscribed</span>
+          <span class="card-stat"><%= item.topic.subscribers.length %> sub<%= item.topic.subscribers.length !== 1 ? 's' : '' %></span>
+        </div>
+      </div>
+
+      <div class="card-messages">
+        <% if (item.messages.length === 0) { %>
+        <div class="no-messages">
+          <span class="no-msg-icon">○</span>
+          <span>No messages yet</span>
+        </div>
+        <% } else { %>
+          <% item.messages.forEach(function(msg) { %>
+          <div class="message-preview">
+            <div class="msg-preview-meta">
+              <span class="msg-author">@<%= msg.author ? msg.author.username : 'unknown' %></span>
+              <span class="msg-time"><%= formatDate(msg.createdAt) %></span>
+            </div>
+            <p class="msg-preview-content"><%= msg.content.length > 140 ? msg.content.substring(0, 140) + '…' : msg.content %></p>
+          </div>
+          <% }) %>
+        <% } %>
+      </div>
+
+      <div class="card-footer">
+        <a href="/topics/<%= item.topic._id %>" class="card-action-link">
+          View thread →
+        </a>
+        <span class="card-access">
+          <span class="mono"><%= item.topic.accessCount %></span> views
+        </span>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+  <% } %>
+
+</div>
+
+<%- include('partials/footer') %>

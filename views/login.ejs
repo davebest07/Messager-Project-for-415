@@ -1,0 +1,94 @@
+<%- include('partials/header') %>
+
+<div class="auth-screen">
+  <div class="landing-grid">
+    <section class="project-landing-card">
+      <div class="project-badge">Spring 2026 CMPS4150-3</div>
+      <h1 class="project-title">MessageBoard: Project 1</h1>
+      <p class="project-description">
+        A full-stack message exchange service where students register, subscribe to topics,
+        post thread messages, and track engagement stats using MVC, Observer, and Singleton patterns.
+      </p>
+
+      <div class="project-meta-grid">
+        <div class="project-meta-item">
+          <span class="project-meta-label">Class</span>
+          <span class="project-meta-value">INTEGRATED TECHNOLOGIES FOR ENTERPRISE SYSTEMS</span>
+        </div>
+        <div class="project-meta-item">
+          <span class="project-meta-label">Assignment</span>
+          <span class="project-meta-value">Project 1 - Message Service</span>
+        </div>
+        <div class="project-meta-item">
+          <span class="project-meta-label">Stack</span>
+          <span class="project-meta-value">Node.js, Express, MongoDB, EJS</span>
+        </div>
+        <div class="project-meta-item">
+          <span class="project-meta-label">Patterns</span>
+          <span class="project-meta-value">MVC, Observer, Singleton</span>
+        </div>
+      </div>
+
+      <div class="project-highlights">
+        <h2>What this project demonstrates</h2>
+        <ul>
+          <li>Topic-based threaded communication system</li>
+          <li>Dashboard with the 2 most recent messages per subscribed topic</li>
+          <li>Subscription management, posting controls, and access analytics</li>
+          <li>Statistics route for topic access and activity tracking</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">◈</div>
+        <h2 class="auth-title">Sign In</h2>
+        <p class="auth-subtitle">Welcome back to MessageBoard</p>
+      </div>
+
+      <form action="/login" method="POST" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-input"
+            placeholder="you@university.edu"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-input"
+            placeholder="••••••••"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Sign In <span class="btn-arrow">→</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>No account? <a href="/register" class="auth-link">Create one</a></p>
+      </div>
+
+      <div class="auth-hint">
+        <p class="hint-title">Quick Test Login</p>
+        <p class="hint-text">Register an account first, then sign in here.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

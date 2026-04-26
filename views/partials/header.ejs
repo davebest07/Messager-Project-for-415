@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> · MessageBoard</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+
+<% if (user) { %>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="/dashboard" class="nav-brand">
+      <span class="brand-glyph">◈</span>
+      <span class="brand-name">MessageBoard</span>
+    </a>
+    <div class="nav-links">
+      <a href="/dashboard" class="nav-link <%= title === 'Dashboard' ? 'active' : '' %>">
+        Dashboard
+      </a>
+      <a href="/topics" class="nav-link <%= title === 'Browse Topics' ? 'active' : '' %>">
+        Topics
+      </a>
+      <a href="/stats" class="nav-link <%= title === 'Topic Statistics' ? 'active' : '' %>">
+        Stats
+      </a>
+      <span class="nav-sep">|</span>
+      <span class="nav-user">@<%= user.username %></span>
+      <a href="/logout" class="nav-logout">Logout</a>
+    </div>
+  </div>
+</nav>
+<% } %>
+
+<div class="page-wrap">
+
+<% if (flash && flash.success) { %>
+<div class="flash flash-success" role="alert">
+  <span class="flash-icon">✓</span>
+  <span>
+    <% if (user && flash.success.toLowerCase().includes('welcome back')) { %>
+      Welcome back, <strong><%= user.username.charAt(0).toUpperCase() + user.username.slice(1) %></strong>!
+    <% } else { %>
+      <%= flash.success %>
+    <% } %>
+  </span>
+  <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+</div>
+<% } %>
+
+<% if (flash && flash.error) { %>
+<div class="flash flash-error" role="alert">
+  <span class="flash-icon">⚠</span>
+  <span><%= flash.error %></span>
+  <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+</div>
+<% } %>

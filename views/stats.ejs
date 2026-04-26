@@ -1,0 +1,107 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div>
+      <h1 class="page-title">Topic Statistics</h1>
+      <p class="page-subtitle">
+        <%= statsData.length %> topics ·
+        <span class="mono"><%= totals.accesses %></span> total accesses ·
+        <span class="mono"><%= totals.messages %></span> total messages
+      </p>
+    </div>
+    <div class="stats-legend">
+      <span class="legend-item"><span class="heat-dot heat-low"></span>Low</span>
+      <span class="legend-item"><span class="heat-dot heat-mid"></span>Medium</span>
+      <span class="legend-item"><span class="heat-dot heat-high"></span>High</span>
+      <span class="legend-item"><span class="heat-dot heat-hot"></span>Hot</span>
+    </div>
+  </div>
+</div>
+
+<div class="page-content">
+
+  <% if (statsData.length === 0) { %>
+  <div class="empty-state">
+    <div class="empty-icon">◻</div>
+    <h2 class="empty-title">No data yet</h2>
+    <p class="empty-text">Create some topics and start viewing them to generate statistics.</p>
+    <a href="/topics" class="btn btn-primary">Go to Topics →</a>
+  </div>
+
+  <% } else { %>
+  <div class="stats-table-wrap">
+    <table class="stats-table">
+      <thead>
+        <tr>
+          <th class="col-rank">#</th>
+          <th class="col-topic">Topic</th>
+          <th class="col-number">Access Count</th>
+          <th class="col-number">Messages</th>
+          <th class="col-number">Subscribers</th>
+          <th class="col-creator">Created By</th>
+          <th class="col-date">Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% statsData.forEach(function(row, index) { %>
+        <%
+          // Heatmap color based on access count
+          var heatClass = 'heat-low';
+          if (row.accessCount > 100) heatClass = 'heat-hot';
+          else if (row.accessCount > 50) heatClass = 'heat-high';
+          else if (row.accessCount > 10) heatClass = 'heat-mid';
+        %>
+        <tr class="stats-row">
+          <td class="col-rank">
+            <span class="rank-num <%= index === 0 ? 'rank-first' : '' %>">
+              <%= index + 1 %>
+            </span>
+          </td>
+          <td class="col-topic">
+            <a href="/topics/<%= row.topic._id %>" class="stats-topic-link">
+              # <%= row.topic.title %>
+            </a>
+          </td>
+          <td class="col-number">
+            <span class="stat-count mono <%= heatClass %>">
+              <%= row.accessCount.toLocaleString() %>
+            </span>
+            <span class="heat-bar">
+              <span
+                class="heat-fill <%= heatClass %>"
+                style="width: <%= Math.min(100, (row.accessCount / (statsData[0].accessCount || 1)) * 100) %>%"
+              ></span>
+            </span>
+          </td>
+          <td class="col-number">
+            <span class="mono stat-neutral"><%= row.messageCount %></span>
+          </td>
+          <td class="col-number">
+            <span class="mono stat-neutral"><%= row.subscriberCount %></span>
+          </td>
+          <td class="col-creator">
+            <span class="meta-item">@<%= row.topic.createdBy ? row.topic.createdBy.username : 'unknown' %></span>
+          </td>
+          <td class="col-date">
+            <span class="mono text-muted"><%= formatDate(row.topic.createdAt) %></span>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+      <tfoot>
+        <tr class="stats-totals">
+          <td colspan="2" class="totals-label">Totals</td>
+          <td class="col-number mono"><%= totals.accesses.toLocaleString() %></td>
+          <td class="col-number mono"><%= totals.messages %></td>
+          <td class="col-number mono"><%= totals.subscribers %></td>
+          <td colspan="2"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <% } %>
+
+</div>
+
+<%- include('partials/footer') %>

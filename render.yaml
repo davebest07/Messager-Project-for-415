@@ -1,0 +1,33 @@
+# Render.com Deployment Configuration
+# https://render.com/docs/yaml-spec
+
+services:
+  - type: web
+    name: messageboard
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: node app.js
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false        # Set this in Render Dashboard → MongoDB Atlas URI
+      - key: SESSION_SECRET
+        generateValue: true  # Render auto-generates a secure random value
+
+# Deployment Instructions:
+# 1. Push code to GitHub
+# 2. Go to render.com → New → Web Service → connect your GitHub repo
+# 3. Render will detect render.yaml automatically
+# 4. In Environment settings, add MONGODB_URI (your MongoDB Atlas connection string)
+# 5. SESSION_SECRET is auto-generated
+# 6. Deploy!
+#
+# MongoDB Atlas Setup:
+# 1. Create a free cluster at mongodb.com/atlas
+# 2. Create a database user with read/write permissions
+# 3. Add 0.0.0.0/0 to IP whitelist (allows Render to connect)
+# 4. Get connection string: mongodb+srv://<user>:<pass>@cluster.mongodb.net/messageboard

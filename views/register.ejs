@@ -1,0 +1,82 @@
+<%- include('partials/header') %>
+
+<div class="auth-screen">
+  <div class="auth-card">
+
+    <div class="auth-header">
+      <div class="auth-logo">◈</div>
+      <h1 class="auth-title">Create Account</h1>
+      <p class="auth-subtitle">Join the MessageBoard community</p>
+    </div>
+
+    <form action="/register" method="POST" class="auth-form" novalidate>
+      <div class="form-group">
+        <label for="username" class="form-label">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          class="form-input"
+          placeholder="john_doe"
+          required
+          minlength="3"
+          maxlength="30"
+          autocomplete="username"
+        />
+        <span class="form-hint">3–30 characters</span>
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="form-input"
+          placeholder="you@university.edu"
+          required
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="form-input"
+          placeholder="••••••••"
+          required
+          minlength="6"
+          autocomplete="new-password"
+        />
+        <span class="form-hint">Minimum 6 characters</span>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword" class="form-label">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          class="form-input"
+          placeholder="••••••••"
+          required
+          autocomplete="new-password"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">
+        Create Account <span class="btn-arrow">→</span>
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>Already have an account? <a href="/login" class="auth-link">Sign in</a></p>
+    </div>
+
+  </div>
+</div>
+
+<%- include('partials/footer') %>
